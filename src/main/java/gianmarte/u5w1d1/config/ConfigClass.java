@@ -1,17 +1,19 @@
 package gianmarte.u5w1d1.config;
 
 
-import gianmarte.u5w1d1.entites.Drink;
-import gianmarte.u5w1d1.entites.Menu;
-import gianmarte.u5w1d1.entites.Pizza;
-import gianmarte.u5w1d1.entites.Topping;
+import gianmarte.u5w1d1.entites.*;
+import gianmarte.u5w1d1.enums.TableStatus;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.PropertySource;
 import org.springframework.context.annotation.Scope;
 
 import java.util.List;
 
+
 @Configuration
+@PropertySource("application.properties")
 public class ConfigClass {
 
     @Bean
@@ -76,4 +78,9 @@ public class ConfigClass {
 
         return new Menu(pizzaList, drinkList, toppingList);
     }
+
+    @Bean(name = "table1")
+    Table getTable1(@Value("${seat.price}") double seatPrice) {return new Table(1, 5,TableStatus.FREE, seatPrice);}
+    @Bean(name = "table2")
+    Table getTable2(@Value("${seat.price}") double seatPrice) {return new Table(1, 5,TableStatus.FREE, seatPrice);}
 }
